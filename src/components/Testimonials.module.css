@@ -1,0 +1,148 @@
+.section {
+  padding: var(--spacing-3xl) 0;
+  background: var(--color-bg);
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-2xl);
+}
+
+/* ── Heading ── */
+.heading {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+  font-weight: 400;
+  text-align: center;
+  line-height: 1.25;
+  color: var(--color-text-primary);
+}
+
+.underline {
+  position: relative;
+  display: inline-block;
+}
+
+.underline::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 100%;
+  height: 2.5px;
+  background: var(--color-accent-yellow);
+  border-radius: 2px;
+}
+
+/* ── Stage ── */
+.stage {
+  position: relative;
+  width: 100%;
+  max-width: 720px;
+  min-height: 320px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Floating avatars */
+.floatingAvatar {
+  position: absolute;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--color-bg);
+  box-shadow: var(--shadow-md);
+}
+
+/* Card + central avatar */
+.cardWrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-md);
+  width: 100%;
+  max-width: 440px;
+  position: relative;
+  z-index: 2;
+}
+
+.centralAvatar {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid var(--color-bg);
+  box-shadow: var(--shadow-lg);
+}
+
+.card {
+  background: var(--color-bg);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  padding: 32px 36px;
+  position: relative;
+}
+
+.quoteOpen,
+.quoteClose {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 3rem;
+  color: #ddd;
+  line-height: 0.6;
+}
+
+.quoteOpen {
+  margin-bottom: var(--spacing-md);
+}
+
+.quoteClose {
+  text-align: right;
+  margin-top: var(--spacing-sm);
+}
+
+.quoteText {
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 300;
+  color: var(--color-text-muted);
+  line-height: 1.8;
+}
+
+.author {
+  margin-top: var(--spacing-md);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.authorName {
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.authorRole {
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  color: var(--color-text-light);
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .stage {
+    min-height: 0;
+  }
+
+  /* Hide floating avatars on small screens */
+  .floatingAvatar {
+    display: none;
+  }
+
+  .card {
+    padding: 24px 22px;
+  }
+}
